@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironhaven Fitness — Gym &amp; Personal Training in Kansas City, MO</title>
+<meta name="description" content="Ironhaven Fitness in Kansas City, MO — strength training, small-group classes, personal coaching, and memberships with clear monthly prices and no long contracts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f3f0;--card:#ffffff;--ink:#1c1a17;--muted:#655e55;--line:#e3ddd3;--accent:#d9480f;--accent-dark:#b23a0a;--sand:#f3d9c8;--dark:#171512}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(245,243,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Archivo',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:.01em}
+  .logo svg{width:42px;height:42px;flex-shrink:0}
+  .nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;transition:.2s;border:2px solid var(--accent)}
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn-outline{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+  .btn-sm{padding:9px 20px;font-size:.9rem}
+  .hero{position:relative;border-radius:16px;overflow:hidden;margin:32px 0 56px;min-height:480px;display:flex;align-items:flex-end}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,.9),rgba(20,14,8,.15) 60%)}
+  .hero-content{position:relative;z-index:1;padding:48px;color:#fff;max-width:680px}
+  .hero-content .tag{display:inline-block;background:var(--sand);color:#4a2408;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  .hero-content h1{font-family:'Archivo',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin-bottom:14px}
+  .hero-content p{font-size:1.05rem;opacity:.94;margin-bottom:24px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-btns .btn-outline{color:#fff;border-color:#fff}
+  .hero-btns .btn-outline:hover{background:#fff;color:var(--ink)}
+  section{margin-bottom:64px}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 36px}
+  .section-head .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .section-head h2{font-family:'Archivo',sans-serif;font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.15;margin-bottom:10px}
+  .section-head p{color:var(--muted)}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about img{width:100%;border-radius:12px;object-fit:cover;height:340px}
+  .about h2{font-family:'Archivo',sans-serif;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-bottom:14px}
+  .about p{color:var(--muted);margin-bottom:12px}
+  .about .facts{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+  .about .fact b{display:block;font-family:'Archivo',sans-serif;font-size:1.5rem;color:var(--accent)}
+  .about .fact span{font-size:.88rem;color:var(--muted)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .menu-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .menu-card h3{font-family:'Archivo',sans-serif;font-size:1.2rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+  .dish{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dish:last-child{border-bottom:none}
+  .dish .name{font-weight:600;font-size:.95rem}
+  .dish .desc{font-size:.85rem;color:var(--muted)}
+  .dish .price{font-weight:700;color:var(--accent);white-space:nowrap}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center}
+  .member .initials{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Archivo',sans-serif;font-size:1.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .member h3{font-family:'Archivo',sans-serif;font-size:1.15rem;margin-bottom:4px}
+  .member .role{font-size:.88rem;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .member p{font-size:.92rem;color:var(--muted)}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .review .stars{color:#e8a317;font-size:1.1rem;letter-spacing:2px;margin-bottom:10px}
+  .review p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+  .review .who{font-weight:700;font-size:.9rem}
+  .review .who span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+  .visit{background:var(--dark);color:#f2ece4;border-radius:16px;padding:48px 32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .visit h2{font-family:'Archivo',sans-serif;font-size:1.6rem;margin-bottom:14px}
+  .visit p{opacity:.88;margin-bottom:8px}
+  .visit a{color:var(--sand);font-weight:600}
+  .visit .hours{width:100%;border-collapse:collapse}
+  .visit .hours td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.95rem}
+  .visit .hours td:last-child{text-align:right}
+  .cta{text-align:center}
+  .cta .btn{font-size:1.05rem;padding:15px 36px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;font-size:.9rem;color:var(--muted)}
+  footer a{color:var(--ink);font-weight:600}
+  @media (max-width:860px){
+    .about,.visit{grid-template-columns:1fr}
+    .menu-grid,.reviews,.team{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .hero{min-height:380px}
+    .hero-content{padding:32px 24px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="#171512"/><path d="M10 30 L24 14 L38 30" stroke="#d9480f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="33" width="32" height="4" rx="2" fill="#f3d9c8"/><rect x="12" y="24" width="4" height="9" rx="1.5" fill="#ffffff"/><rect x="32" y="24" width="4" height="9" rx="1.5" fill="#ffffff"/><rect x="16" y="27" width="16" height="3" rx="1.5" fill="#ffffff"/></svg>
+      Ironhaven Fitness
+    </a>
+    <nav class="nav-links">
+      <a href="#membership">Membership</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-sm" href="tel:+18165550215">Call (816) 555-0215</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?q=80&w=2000&auto=format&fit=crop" alt="A member training with dumbbells at Ironhaven Fitness in Kansas City">
+    <div class="hero-content">
+      <span class="tag">Strength &amp; Coaching · Kansas City</span>
+      <h1>Stronger every week. Coached every step.</h1>
+      <p>Ironhaven Fitness is Kansas City's neighbourhood strength gym — open gym floor, small-group classes capped at ten, and personal coaching with a plan written for you. No long contracts, no joining-fee games.</p>
+      <div class="hero-btns">
+        <a class="btn" href="#membership">See membership &amp; prices</a>
+        <a class="btn btn-outline" href="tel:+18165550215">Book a free first session</a>
+      </div>
+    </div>
+  </div>
+  <section class="about" id="about">
+    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1600&auto=format&fit=crop" alt="The bright training floor at Ironhaven Fitness in Kansas City">
+    <div>
+      <h2>A gym that knows your name — and your numbers.</h2>
+      <p>We opened Ironhaven in Midtown in 2016 because big-box gyms sold memberships and left people to figure it out alone. Here, every member starts with a movement assessment and a written training plan, and a coach checks in on your progress every month.</p>
+      <p>Whether you are lifting for the first time at 55 or training for your next powerlifting meet, you will train alongside neighbours who cheer for each other — from Brookside to the Crossroads.</p>
+      <div class="facts">
+        <div class="fact"><b>4.9 ★</b><span>510+ member reviews</span></div>
+        <div class="fact"><b>1,400+</b><span>Kansas City members</span></div>
+        <div class="fact"><b>2016</b><span>Training KC since</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="membership">
+    <div class="section-head">
+      <span class="eyebrow">Membership &amp; Prices</span>
+      <h2>Clear prices, month to month</h2>
+      <p>Every plan is month-to-month — pause or cancel with 30 days' notice. Your first coached session is free, with no card required.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Memberships</h3>
+        <div class="dish"><div><div class="name">Open Gym</div><div class="desc">Full floor access, 5 AM – 10 PM</div></div><div class="price">$45/mo</div></div>
+        <div class="dish"><div><div class="name">Gym + Classes</div><div class="desc">Unlimited small-group classes</div></div><div class="price">$79/mo</div></div>
+        <div class="dish"><div><div class="name">Student &amp; Senior</div><div class="desc">Gym + classes, with ID</div></div><div class="price">$59/mo</div></div>
+        <div class="dish"><div><div class="name">Day Pass</div><div class="desc">Visiting Kansas City? Train with us</div></div><div class="price">$15</div></div>
+      </div>
+      <div class="menu-card">
+        <h3>Personal Coaching</h3>
+        <div class="dish"><div><div class="name">Single Session</div><div class="desc">60 minutes, one-on-one</div></div><div class="price">$65</div></div>
+        <div class="dish"><div><div class="name">8-Session Pack</div><div class="desc">Two sessions a week for a month</div></div><div class="price">$440</div></div>
+        <div class="dish"><div><div class="name">12-Session Pack</div><div class="desc">Three sessions a week for a month</div></div><div class="price">$600</div></div>
+        <div class="dish"><div><div class="name">Nutrition Coaching</div><div class="desc">Monthly plan &amp; check-ins</div></div><div class="price">$95/mo</div></div>
+      </div>
+      <div class="menu-card">
+        <h3>Classes &amp; Programs</h3>
+        <div class="dish"><div><div class="name">Strength Foundations</div><div class="desc">6-week beginner course, 2x weekly</div></div><div class="price">$180</div></div>
+        <div class="dish"><div><div class="name">Iron Conditioning</div><div class="desc">45-min metabolic circuits, capped at 10</div></div><div class="price">included</div></div>
+        <div class="dish"><div><div class="name">Mobility &amp; Recovery</div><div class="desc">Sunday morning stretch &amp; breathwork</div></div><div class="price">included</div></div>
+        <div class="dish"><div><div class="name">Youth Strength (13–17)</div><div class="desc">After-school, coach-supervised</div></div><div class="price">$69/mo</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="coaches">
+    <div class="section-head">
+      <span class="eyebrow">Meet the Coaches</span>
+      <h2>Coaches who actually coach</h2>
+      <p>Certified, full-time, and on the floor — not selling supplements. Every Ironhaven coach writes and reviews your program personally.</p>
+    </div>
+    <div class="team">
+      <div class="member"><div class="initials">MT</div><h3>Marcus Turner</h3><div class="role">Founder &amp; Head Coach</div><p>Opened Ironhaven in 2016 after twelve years coaching collegiate strength programs. Marcus still writes every new member's first training block himself.</p></div>
+      <div class="member"><div class="initials">AL</div><h3>Alicia Lane</h3><div class="role">Strength &amp; Conditioning Coach</div><p>A competitive powerlifter who coaches our barbell classes and youth program. Alicia specialises in teaching safe, confident lifting to complete beginners.</p></div>
+      <div class="member"><div class="initials">DP</div><h3>David Park</h3><div class="role">Mobility &amp; Nutrition Coach</div><p>David leads mobility Sundays and nutrition coaching, helping members over 40 train around old injuries and build habits that survive busy weeks.</p></div>
+    </div>
+  </section>
+  <section id="reviews">
+    <div class="section-head">
+      <span class="eyebrow">Member Reviews</span>
+      <h2>Kansas City gets stronger here</h2>
+      <p>4.9 out of 5 from more than 510 members across Midtown, Brookside, Waldo, and the Crossroads.</p>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>"I joined at 52 having never touched a barbell. Alicia taught me to deadlift in the Foundations course, and a year later I pulled 225. Nobody here ever made me feel out of place."</p><div class="who">Janet W.<span>Brookside · Google review</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Classes are capped at ten, so a coach actually watches your form. My squat went up 60 pounds in five months and my knees feel better than they have in years."</p><div class="who">Chris M.<span>Crossroads · Google review</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Month-to-month, priced on the website, cancel without a phone call to a retention department. The training is excellent and the honesty is why I stay."</p><div class="who">Samira K.<span>Waldo · Google review</span></div></div>
+    </div>
+  </section>
+  <section class="visit" id="visit">
+    <div>
+      <h2>Visit our Kansas City gym</h2>
+      <p>4215 Main Street<br>Kansas City, MO 64111</p>
+      <p><a href="tel:+18165550215">(816) 555-0215</a></p>
+      <p>Free parking behind the building off 42nd Street, two blocks from the streetcar line. Mention this page when you call and your first coached session is on us.</p>
+    </div>
+    <div>
+      <table class="hours">
+        <tr><td>Monday – Friday</td><td>5:00 AM – 10:00 PM</td></tr>
+        <tr><td>Saturday</td><td>7:00 AM – 7:00 PM</td></tr>
+        <tr><td>Sunday</td><td>8:00 AM – 4:00 PM · mobility class 9 AM</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="cta"><a class="btn" href="tel:+18165550215">Book your free session — (816) 555-0215</a></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Ironhaven Fitness · Kansas City, MO</p>
+    <p>Website designed &amp; built by <a href="https://weblodge.agency" target="_blank" rel="noopener">Weblodge Agency</a></p>
+  </div>
+</footer>
+</body>
+</html>
